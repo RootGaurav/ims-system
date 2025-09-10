@@ -1,0 +1,13 @@
+@startuml dfd-level0
+!theme plain
+title IMS - Data Flow Diagram Level 0
+
+actor User
+circle "IMS System" as IMS
+database "DB" as DB
+
+User --> IMS : interacts
+IMS --> DB : reads/writes data
+IMS --> User : renders pages
+
+@enduml

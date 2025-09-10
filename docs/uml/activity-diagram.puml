@@ -1,0 +1,17 @@
+@startuml activity-diagram
+!theme plain
+title IMS - Activity Diagram (Purchase Order)
+
+start
+:Login;
+:Create PO;
+:Select Supplier;
+repeat
+  :Add Product Item;
+repeat while (more items)
+:Review Order;
+:Send to Supplier;
+:Receive Goods;
+:Update Stock;
+stop
+@enduml

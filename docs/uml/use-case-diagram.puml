@@ -1,0 +1,27 @@
+@startuml use-case-diagram
+!theme plain
+title Inventory Management System - Use Case Diagram
+
+actor Administrator as admin
+actor Manager as manager
+actor Staff as staff
+actor Viewer as viewer
+
+rectangle "IMS System" {
+  usecase (Login to System)
+  usecase (Logout from System)
+  usecase (Manage Users)
+  usecase (Add New Product)
+  usecase (Adjust Stock)
+  usecase (Create Purchase Order)
+  usecase (Generate Reports)
+}
+
+admin --> (Manage Users)
+admin --> (Login to System)
+admin --> (Logout from System)
+admin --> (Add New Product)
+manager --> (Adjust Stock)
+staff --> (Create Purchase Order)
+viewer --> (Generate Reports)
+@enduml

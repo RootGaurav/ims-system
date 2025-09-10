@@ -1,0 +1,40 @@
+@startuml er-diagram
+!theme plain
+title IMS - Entity Relationship Diagram
+
+entity "Users" as users {
+  * user_id : INT <<PK>>
+  username : VARCHAR(50)
+  email : VARCHAR(100)
+}
+
+entity "Products" as products {
+  * product_id : INT <<PK>>
+  sku : VARCHAR(50)
+  name : VARCHAR(200)
+  category_id : INT <<FK>>
+}
+
+entity "Categories" as categories {
+  * category_id : INT <<PK>>
+  name : VARCHAR(100)
+}
+
+entity "Stock" as stock {
+  * stock_id : INT <<PK>>
+  product_id : INT <<FK>>
+  location_id : INT <<FK>>
+  quantity : DECIMAL(10,2)
+}
+
+entity "Locations" as locations {
+  * location_id : INT <<PK>>
+  code : VARCHAR(20)
+  name : VARCHAR(100)
+}
+
+users ||--o{ products : "creates"
+categories ||--o{ products : "categorizes"
+products ||--o{ stock : "stored in"
+locations ||--o{ stock : "contains"
+@enduml

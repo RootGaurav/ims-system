@@ -1,0 +1,25 @@
+@startuml dfd-level1
+!theme plain
+title IMS - Data Flow Diagram Level 1
+
+actor User
+circle "1.0 Authenticate" as A
+circle "2.0 Product Mgmt" as B
+circle "3.0 Inventory Mgmt" as C
+circle "4.0 Order Mgmt" as D
+database "DB" as DB
+
+User --> A : login credentials
+A --> DB : validate user
+A --> User : session token
+
+User --> B : CRUD products
+B --> DB : read/write products
+
+User --> C : view/adjust stock
+C --> DB : update stock
+
+User --> D : create orders
+D --> DB : manage orders
+
+@enduml

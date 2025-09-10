@@ -1,0 +1,25 @@
+@startuml architecture-diagram
+!theme plain
+title IMS - System Architecture
+
+package "Presentation Layer" {
+  component HTML
+  component CSS/Bootstrap
+  component JS/AJAX
+}
+
+package "Application Layer" {
+  component PHP Classes
+}
+
+package "Data Layer" {
+  component MySQLi
+  database MySQL
+}
+
+HTML --> CSS
+HTML --> JS
+JS --> PHP Classes
+PHP Classes --> MySQLi
+MySQLi --> MySQL
+@enduml
